@@ -24,7 +24,6 @@ namespace tool_blocksmanager;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dummy_logger implements \tool_blocksmanager\logger_interface {
-
     /**
      * A list of log messages.
      * @var array
@@ -58,5 +57,4 @@ class dummy_logger implements \tool_blocksmanager\logger_interface {
     public function get_logs() {
         return $this->logs;
     }
-
 }

@@ -23,12 +23,12 @@ namespace tool_blocksmanager;
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class region_list_test extends \advanced_testcase {
-
+final class region_list_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -38,7 +38,7 @@ class region_list_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\table\region_list
      * @return void
      */
-    public function test_display_values() {
+    public function test_display_values(): void {
         global $PAGE;
 
         $PAGE->set_url(new \moodle_url('/'));
@@ -89,7 +89,7 @@ class region_list_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\table\region_list
      * @return void
      */
-    public function test_display_not_existing_category() {
+    public function test_display_not_existing_category(): void {
         global $PAGE;
 
         $PAGE->set_url(new \moodle_url('/'));
@@ -104,6 +104,5 @@ class region_list_test extends \advanced_testcase {
         ]);
         $this->assertEquals('Test region 1', $table->col_region($region));
         $this->assertEquals($category1->name, $table->col_categories($region));
-
     }
 }

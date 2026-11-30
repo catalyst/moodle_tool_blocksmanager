@@ -24,7 +24,6 @@ namespace tool_blocksmanager;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 interface logger_interface {
-
     /**
      * Log all messages for the current processing.
      *
@@ -39,5 +38,4 @@ interface logger_interface {
      * @param string $message A message to log.
      */
     public function log_message(string $message);
-
 }

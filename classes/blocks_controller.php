@@ -26,7 +26,6 @@ use tool_blocksmanager\table\block_list;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class blocks_controller extends base_controller {
-
     /**
      * {@inheritdoc}
      *

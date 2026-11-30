@@ -24,7 +24,6 @@ namespace tool_blocksmanager;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mtrace_logger implements logger_interface {
-
     /**
      * {@inheritdoc}
      *
@@ -44,5 +43,4 @@ class mtrace_logger implements logger_interface {
     public function log_message(string $message) {
         mtrace($message);
     }
-
 }

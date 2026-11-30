@@ -33,5 +33,4 @@ class invalid_setup_item_exception extends \moodle_exception {
     public function __construct(string $errorcode) {
         parent::__construct($errorcode, 'tool_blocksmanager');
     }
-
 }

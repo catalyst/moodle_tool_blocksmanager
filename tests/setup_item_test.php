@@ -23,8 +23,7 @@ namespace tool_blocksmanager;
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class setup_item_test extends \advanced_testcase {
-
+final class setup_item_test extends \advanced_testcase {
     public function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
@@ -36,7 +35,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item::DATA_DELIMITER
      * @return void
      */
-    public function test_delimiter() {
+    public function test_delimiter(): void {
         $this->assertSame('||', \tool_blocksmanager\setup_item::DATA_DELIMITER);
     }
 
@@ -47,7 +46,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item
      * @return void
      */
-    public function test_exception_if_not_all_required_fileds() {
+    public function test_exception_if_not_all_required_fileds(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: not all required fields provided');
 
@@ -61,7 +60,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_empty_region_provided() {
+    public function test_exception_if_empty_region_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: empty region is not allowed');
 
@@ -75,7 +74,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_incorrect_category_provided() {
+    public function test_exception_if_incorrect_category_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: incorrect category id provided');
 
@@ -89,7 +88,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_empty_categories_provided() {
+    public function test_exception_if_empty_categories_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: incorrect category id provided');
 
@@ -103,7 +102,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_empty_blockname_provided() {
+    public function test_exception_if_empty_blockname_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: empty block name is not allowed');
 
@@ -117,7 +116,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_empty_pagetypepattern_provided() {
+    public function test_exception_if_empty_pagetypepattern_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: empty page type pattern is not allowed');
 
@@ -131,7 +130,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_reposition_and_empty_region_provided() {
+    public function test_exception_if_reposition_and_empty_region_provided(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: empty secondary region is not allowed, if repositioning is enabled');
 
@@ -145,7 +144,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_reposition_and_add_new_block_at_the_same_time() {
+    public function test_exception_if_reposition_and_add_new_block_at_the_same_time(): void {
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: you should either reposition or add/update a block');
 
@@ -159,7 +158,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_reposition_and_update_block_at_the_same_time() {
+    public function test_exception_if_reposition_and_update_block_at_the_same_time(): void {
 
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: you should either reposition or add/update a block');
@@ -174,7 +173,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\invalid_setup_item_exception
      * @return void
      */
-    public function test_exception_if_add_and_update_block_at_the_same_time() {
+    public function test_exception_if_add_and_update_block_at_the_same_time(): void {
 
         $this->expectException('\tool_blocksmanager\invalid_setup_item_exception');
         $this->expectExceptionMessage('Incorrect data: you should either add or update a block');
@@ -189,7 +188,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item::PAGE_TYPE_PATTERN_DEFAULT
      * @return void
      */
-    public function test_defaults() {
+    public function test_defaults(): void {
         $item = new \tool_blocksmanager\setup_item('region||1||test');
         $this->assertSame(0, $item->get_weight());
         $this->assertSame(true, $item->get_visible());
@@ -209,7 +208,7 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item
      * @return void
      */
-    public function test_categories_are_empty_if_not_found() {
+    public function test_categories_are_empty_if_not_found(): void {
         $item = new \tool_blocksmanager\setup_item('region||777||test');
         $this->assertSame([], $item->get_categories());
     }
@@ -220,13 +219,13 @@ class setup_item_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item
      * @return void
      */
-    public function test_correct_data() {
+    public function test_correct_data(): void {
         $category1 = $this->getDataGenerator()->create_category();
         $category11 = $this->getDataGenerator()->create_category(['parent' => $category1->id]);
         $category111 = $this->getDataGenerator()->create_category(['parent' => $category11->id]);
 
         $item = new \tool_blocksmanager\setup_item(
-            'region||' .$category1->id . '||test_name||-13||0||1||Config data||0||0||secondary region||13||1||*'
+            'region||' . $category1->id . '||test_name||-13||0||1||Config data||0||0||secondary region||13||1||*'
         );
         $this->assertSame('region', $item->get_region());
         $this->assertSame('test_name', $item->get_blockname());

@@ -29,7 +29,6 @@ use tool_blocksmanager\setup_item_processor;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class apply_blocks_set_up extends \core\task\adhoc_task {
-
     /**
      * {@inheritdoc}
      */
@@ -54,5 +53,4 @@ class apply_blocks_set_up extends \core\task\adhoc_task {
         $processor = new setup_item_processor($loger);
         $processor->process_bulk($todo);
     }
-
 }

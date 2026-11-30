@@ -23,12 +23,12 @@ namespace tool_blocksmanager;
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class block_list_test extends \advanced_testcase {
-
+final class block_list_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -39,7 +39,7 @@ class block_list_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\block
      * @return void
      */
-    public function test_display_values() {
+    public function test_display_values(): void {
         // phpcs:ignore moodle.PHP.ForbiddenGlobalUse.BadGlobal
         global $PAGE;
 
@@ -93,7 +93,7 @@ class block_list_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\block
      * @return void
      */
-    public function test_display_not_existing_category() {
+    public function test_display_not_existing_category(): void {
         // phpcs:ignore moodle.PHP.ForbiddenGlobalUse.BadGlobal
         global $PAGE;
 

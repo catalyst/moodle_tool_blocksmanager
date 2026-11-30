@@ -70,7 +70,7 @@ abstract class base_controller {
 
         $this->set_external_page();
 
-        switch($action) {
+        switch ($action) {
             case self::ACTION_ADD:
             case self::ACTION_EDIT:
                 $this->edit($action, optional_param('id', null, PARAM_INT));
@@ -256,5 +256,4 @@ abstract class base_controller {
     protected function footer() {
         echo $this->output->footer();
     }
-
 }

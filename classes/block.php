@@ -26,7 +26,6 @@ use core\persistent;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block extends persistent {
-
     /** Table name for the persistent. */
     const TABLE = 'tool_blocksmanager_block';
 

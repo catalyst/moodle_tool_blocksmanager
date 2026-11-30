@@ -35,7 +35,6 @@ function xmldb_tool_blocksmanager_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2019122300) {
-
         // Define table tool_blocksmanager_region to be created.
         $table = new xmldb_table('tool_blocksmanager_region');
 
@@ -68,7 +67,6 @@ function xmldb_tool_blocksmanager_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019122301) {
-
         // Define table tool_blocksmanager_block to be created.
         $table = new xmldb_table('tool_blocksmanager_block');
 
@@ -101,16 +99,15 @@ function xmldb_tool_blocksmanager_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019122701) {
-
         $table = new xmldb_table('tool_blocksmanager_region');
-        $field = new xmldb_field('delete',  XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+        $field = new xmldb_field('delete', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
 
         if ($dbman->field_exists($table, $field)) {
             $dbman->rename_field($table, $field, 'remove');
         }
 
         $table = new xmldb_table('tool_blocksmanager_block');
-        $field = new xmldb_field('delete',  XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+        $field = new xmldb_field('delete', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
 
         if ($dbman->field_exists($table, $field)) {
             $dbman->rename_field($table, $field, 'remove');
@@ -121,9 +118,8 @@ function xmldb_tool_blocksmanager_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019122702) {
-
         $table = new xmldb_table('tool_blocksmanager_region');
-        $field = new xmldb_field('add',  XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+        $field = new xmldb_field('add', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
 
         if ($dbman->field_exists($table, $field)) {
             $dbman->rename_field($table, $field, 'movein');

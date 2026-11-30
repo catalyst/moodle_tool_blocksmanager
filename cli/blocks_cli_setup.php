@@ -28,16 +28,16 @@ require_once($CFG->libdir . '/clilib.php');
 
 $longparams = [
         'filepath' => null,
-        'help' => null
+        'help' => null,
 ];
 
 $shortmappings = [
         'f' => 'filepath',
-        'h' => 'help'
+        'h' => 'help',
 ];
 
 // Get CLI params.
-list($options, $unrecognized) = cli_get_params($longparams, $shortmappings);
+[$options, $unrecognized] = cli_get_params($longparams, $shortmappings);
 
 if ($unrecognized) {
     $unrecognized = implode("\n  ", $unrecognized);

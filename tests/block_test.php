@@ -23,12 +23,12 @@ namespace tool_blocksmanager;
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class block_test extends \advanced_testcase {
-
+final class block_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -38,7 +38,7 @@ class block_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\block::properties_definition
      * @return void
      */
-    public function test_properties() {
+    public function test_properties(): void {
         $actual = \tool_blocksmanager\block::properties_definition();
         $expected = [
             'region' => [
@@ -104,7 +104,7 @@ class block_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\block::is_property_required
      * @return void
      */
-    public function test_required_properties() {
+    public function test_required_properties(): void {
         $this->assertTrue(\tool_blocksmanager\block::is_property_required('region'));
         $this->assertTrue(\tool_blocksmanager\block::is_property_required('block'));
         $this->assertTrue(\tool_blocksmanager\block::is_property_required('categories'));
@@ -120,8 +120,7 @@ class block_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\block::get_action_fields
      * @return void
      */
-    public function test_get_action_fields() {
+    public function test_get_action_fields(): void {
         $this->assertEquals(['config', 'remove', 'hide', 'move'], \tool_blocksmanager\block::get_action_fields());
     }
-
 }
