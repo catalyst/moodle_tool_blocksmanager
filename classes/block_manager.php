@@ -14,8 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-// @codingStandardsIgnoreStart
-
 namespace tool_blocksmanager;
 
 use core\output\notification;
@@ -36,7 +34,6 @@ use moodle_url;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_manager extends \block_manager {
-
     /**
      * A list of locked categories.
      * @var array
@@ -53,7 +50,7 @@ class block_manager extends \block_manager {
     public function save_block_data(block_base $block, stdClass $data): void {
         global $DB;
 
-        $bi = new stdClass;
+        $bi = new stdClass();
         $bi->id = $block->instance->id;
 
         // This may get overwritten by the special case handling below.
@@ -70,13 +67,13 @@ class block_manager extends \block_manager {
         $parentcontext = context::instance_by_id($data->bui_parentcontextid);
 
         // Updating stickiness and contexts.  See MDL-21375 for details.
-        if (has_capability('moodle/site:manageblocks', $parentcontext)) { // Check permissions in destination.
-
+        // Check permissions in destination.
+        if (has_capability('moodle/site:manageblocks', $parentcontext)) {
             // Explicitly set the default context.
             $bi->parentcontextid = $parentcontext->id;
 
-            if ($data->bui_editingatfrontpage) {   // The block is being edited on the front page.
-
+            // The block is being edited on the front page.
+            if ($data->bui_editingatfrontpage) {
                 // The interface here is a special case because the pagetype pattern is
                 // totally derived from the context menu.  Here are the excpetions.   MDL-30340 .
 
@@ -128,7 +125,8 @@ class block_manager extends \block_manager {
 
         // Changing default region.
         if ($block->instance->defaultregion != $data->bui_defaultregion) {
-            if ($this->get_locking_manager()->can_move_in($block->instance->blockname, $data->bui_defaultregion) &&
+            if (
+                $this->get_locking_manager()->can_move_in($block->instance->blockname, $data->bui_defaultregion) &&
                 $this->get_locking_manager()->can_move_out($block->instance->blockname, $block->instance->defaultregion)
             ) {
                 $bi->defaultregion = $data->bui_defaultregion;
@@ -153,7 +151,7 @@ class block_manager extends \block_manager {
         if (!empty($block->config)) {
             $config = clone ($block->config);
         } else {
-            $config = new stdClass;
+            $config = new stdClass();
         }
         foreach ($data as $configfield => $value) {
             if (strpos($configfield, 'config_') !== 0) {
@@ -164,9 +162,7 @@ class block_manager extends \block_manager {
         }
         $block->instance_config_save($config);
 
-
-
-        $bp = new stdClass;
+        $bp = new stdClass();
         $bp->visible = $data->bui_visible;
         $bp->region = $data->bui_region;
         $bp->weight = $data->bui_weight;
@@ -174,10 +170,11 @@ class block_manager extends \block_manager {
         // Blocks Manager custom code.
         // Change visibility.
         if ($block->instance->visible != $data->bui_visible) {
-            if ($this->get_locking_manager()->can_hide(
-                $block->instance->blockname,
-                $block->instance->region)
-                // $this->page->category)
+            if (
+                $this->get_locking_manager()->can_hide(
+                    $block->instance->blockname,
+                    $block->instance->region
+                )
             ) {
                 $bp->visible = $data->bui_visible;
             } else {
@@ -188,7 +185,8 @@ class block_manager extends \block_manager {
 
         // Move regions.
         if ($block->instance->region != $data->bui_region) {
-            if ($this->get_locking_manager()->can_move_in($block->instance->blockname, $data->bui_region) &&
+            if (
+                $this->get_locking_manager()->can_move_in($block->instance->blockname, $data->bui_region) &&
                 $this->get_locking_manager()->can_move_out($block->instance->blockname, $block->instance->region)
             ) {
                 $bp->region = $data->bui_region;
@@ -217,12 +215,10 @@ class block_manager extends \block_manager {
             $data->bui_weight != $data->bui_defaultweight;
 
         if ($block->instance->blockpositionid && !$needbprecord) {
-            $DB->delete_records('block_positions', array('id' => $block->instance->blockpositionid));
-
+            $DB->delete_records('block_positions', ['id' => $block->instance->blockpositionid]);
         } else if ($block->instance->blockpositionid && $needbprecord) {
             $bp->id = $block->instance->blockpositionid;
             $DB->update_record('block_positions', $bp);
-
         } else if ($needbprecord) {
             $bp->blockinstanceid = $block->instance->id;
             $bp->contextid = $this->page->context->id;
@@ -237,7 +233,8 @@ class block_manager extends \block_manager {
 
         // Blocks Manager custom code.
         if ($warning) {
-            redirect($this->page->url,
+            redirect(
+                $this->page->url,
                 get_string('error:lockedregion', 'tool_blocksmanager'),
                 null,
                 notification::NOTIFY_ERROR
@@ -276,102 +273,108 @@ class block_manager extends \block_manager {
     public function edit_controls($block) {
         global $CFG;
 
-        $controls = array();
-        $actionurl = $this->page->url->out(false, array('sesskey' => sesskey()));
+        $controls = [];
+        $actionurl = $this->page->url->out(false, ['sesskey' => sesskey()]);
         $blocktitle = !empty($block->title) ? $block->title : $block->arialabel;
         $blockregion = !empty($block->instance->region) ? $block->instance->region : $block->instance->defaultregion;
 
-        if ($this->page->user_can_edit_blocks() &&
+        if (
+            $this->page->user_can_edit_blocks() &&
             $this->get_locking_manager()->can_move($block->instance->blockname, $blockregion)
         ) {
             // Move icon.
             $str = new \lang_string('moveblock', 'block', $blocktitle);
             $controls[] = new \action_menu_link_primary(
-                new \moodle_url($actionurl, array('bui_moveid' => $block->instance->id)),
-                new \pix_icon('t/move', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
+                new \moodle_url($actionurl, ['bui_moveid' => $block->instance->id]),
+                new \pix_icon('t/move', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
                 $str,
-                array('class' => 'editing_move')
+                ['class' => 'editing_move']
             );
-
         }
 
-        if (($this->page->user_can_edit_blocks() || $block->user_can_edit()) &&
+        if (
+            ($this->page->user_can_edit_blocks() || $block->user_can_edit()) &&
             $this->get_locking_manager()->can_configure($block->instance->blockname, $blockregion)
         ) {
             // Edit config icon - always show - needed for positioning UI.
             $str = new \lang_string('configureblock', 'block', $blocktitle);
             $controls[] = new \action_menu_link_secondary(
-                new \moodle_url($actionurl, array('bui_editid' => $block->instance->id)),
-                new \pix_icon('t/edit', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
+                new \moodle_url($actionurl, ['bui_editid' => $block->instance->id]),
+                new \pix_icon('t/edit', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
                 $str,
-                array('class' => 'editing_edit')
+                ['class' => 'editing_edit']
             );
         }
 
-        if ($this->page->user_can_edit_blocks() && $block->instance_can_be_hidden() &&
+        if (
+            $this->page->user_can_edit_blocks() && $block->instance_can_be_hidden() &&
             $this->get_locking_manager()->can_hide($block->instance->blockname, $blockregion)
         ) {
             // Show/hide icon.
             if ($block->instance->visible) {
                 $str = new \lang_string('hideblock', 'block', $blocktitle);
-                $url = new \moodle_url($actionurl, array('bui_hideid' => $block->instance->id));
-                $icon = new \pix_icon('t/hide', $str, 'moodle', array('class' => 'iconsmall', 'title' => ''));
-                $attributes = array('class' => 'editing_hide');
+                $url = new \moodle_url($actionurl, ['bui_hideid' => $block->instance->id]);
+                $icon = new \pix_icon('t/hide', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']);
+                $attributes = ['class' => 'editing_hide'];
             } else {
                 $str = new \lang_string('showblock', 'block', $blocktitle);
-                $url = new \moodle_url($actionurl, array('bui_showid' => $block->instance->id));
-                $icon = new \pix_icon('t/show', $str, 'moodle', array('class' => 'iconsmall', 'title' => ''));
-                $attributes = array('class' => 'editing_show');
+                $url = new \moodle_url($actionurl, ['bui_showid' => $block->instance->id]);
+                $icon = new \pix_icon('t/show', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']);
+                $attributes = ['class' => 'editing_show'];
             }
             $controls[] = new \action_menu_link_secondary($url, $icon, $str, $attributes);
         }
 
         // Assign roles.
         if (get_assignable_roles($block->context, ROLENAME_SHORT)) {
-            $rolesurl = new \moodle_url('/admin/roles/assign.php', array('contextid' => $block->context->id,
-                'returnurl' => $this->page->url->out_as_local_url()));
+            $rolesurl = new \moodle_url('/admin/roles/assign.php', ['contextid' => $block->context->id,
+                'returnurl' => $this->page->url->out_as_local_url()]);
             $str = new \lang_string('assignrolesinblock', 'block', $blocktitle);
             $controls[] = new \action_menu_link_secondary(
                 $rolesurl,
-                new \pix_icon('i/assignroles', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
-                $str, array('class' => 'editing_assignroles')
+                new \pix_icon('i/assignroles', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
+                $str,
+                ['class' => 'editing_assignroles']
             );
         }
 
         // Permissions.
-        if (has_capability('moodle/role:review', $block->context) or get_overridable_roles($block->context)) {
-            $rolesurl = new \moodle_url('/admin/roles/permissions.php', array('contextid' => $block->context->id,
-                'returnurl' => $this->page->url->out_as_local_url()));
+        if (has_capability('moodle/role:review', $block->context) || get_overridable_roles($block->context)) {
+            $rolesurl = new \moodle_url('/admin/roles/permissions.php', ['contextid' => $block->context->id,
+                'returnurl' => $this->page->url->out_as_local_url()]);
             $str = get_string('permissions', 'role');
             $controls[] = new \action_menu_link_secondary(
                 $rolesurl,
-                new \pix_icon('i/permissions', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
-                $str, array('class' => 'editing_permissions')
+                new \pix_icon('i/permissions', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
+                $str,
+                ['class' => 'editing_permissions']
             );
         }
 
         // Change permissions.
-        if (has_any_capability(array('moodle/role:safeoverride', 'moodle/role:override', 'moodle/role:assign'), $block->context)) {
-            $rolesurl = new \moodle_url('/admin/roles/check.php', array('contextid' => $block->context->id,
-                'returnurl' => $this->page->url->out_as_local_url()));
+        if (has_any_capability(['moodle/role:safeoverride', 'moodle/role:override', 'moodle/role:assign'], $block->context)) {
+            $rolesurl = new \moodle_url('/admin/roles/check.php', ['contextid' => $block->context->id,
+                'returnurl' => $this->page->url->out_as_local_url()]);
             $str = get_string('checkpermissions', 'role');
             $controls[] = new \action_menu_link_secondary(
                 $rolesurl,
-                new \pix_icon('i/checkpermissions', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
-                $str, array('class' => 'editing_checkroles')
+                new \pix_icon('i/checkpermissions', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
+                $str,
+                ['class' => 'editing_checkroles']
             );
         }
 
-        if ($this->user_can_delete_block($block) &&
+        if (
+            $this->user_can_delete_block($block) &&
             $this->get_locking_manager()->can_remove($block->instance->blockname, $blockregion)
         ) {
             // Delete icon.
             $str = new \lang_string('deleteblock', 'block', $blocktitle);
             $controls[] = new \action_menu_link_secondary(
-                new \moodle_url($actionurl, array('bui_deleteid' => $block->instance->id)),
-                new \pix_icon('t/delete', $str, 'moodle', array('class' => 'iconsmall', 'title' => '')),
+                new \moodle_url($actionurl, ['bui_deleteid' => $block->instance->id]),
+                new \pix_icon('t/delete', $str, 'moodle', ['class' => 'iconsmall', 'title' => '']),
                 $str,
-                array('class' => 'editing_delete')
+                ['class' => 'editing_delete']
             );
         }
 
@@ -392,7 +395,7 @@ class block_manager extends \block_manager {
                             'id' => $block->context->id,
                         ]
                     ),
-                    new \pix_icon($lockicon, $lockstring, 'moodle', array('class' => 'iconsmall', 'title' => '')),
+                    new \pix_icon($lockicon, $lockstring, 'moodle', ['class' => 'iconsmall', 'title' => '']),
                     $lockstring,
                     ['class' => 'editing_lock']
                 );
@@ -439,7 +442,8 @@ class block_manager extends \block_manager {
 
         require_sesskey();
         $block = $this->page->blocks->find_instance($blockid);
-        if ($this->user_can_delete_block($block) &&
+        if (
+            $this->user_can_delete_block($block) &&
             !$this->get_locking_manager()->can_remove($block->instance->blockname, $block->instance->region)
         ) {
             return false;
@@ -475,7 +479,8 @@ class block_manager extends \block_manager {
         $newweight = optional_param('bui_newweight', null, PARAM_FLOAT);
 
         // Moving inside region -> check can move.
-        if ($newregion == $block->instance->region &&
+        if (
+            $newregion == $block->instance->region &&
             !$this->get_locking_manager()->can_move($block->instance->blockname, $block->instance->region)
         ) {
             throw new \moodle_exception('error:lockedregion', 'tool_blocksmanager');
@@ -483,7 +488,8 @@ class block_manager extends \block_manager {
 
         // Moving outside region -> check move in a new region and move out from the old region.
         if ($newregion != $block->instance->region) {
-            if (!$this->get_locking_manager()->can_move_in($block->instance->blockname, $newregion) ||
+            if (
+                !$this->get_locking_manager()->can_move_in($block->instance->blockname, $newregion) ||
                 !$this->get_locking_manager()->can_move_out($block->instance->blockname, $block->instance->region)
             ) {
                 throw new \moodle_exception('error:lockedregion', 'tool_blocksmanager');
@@ -542,7 +548,4 @@ class block_manager extends \block_manager {
     public function get_locking_manager() {
         return new locking_manager($this->page);
     }
-
 }
-// @codingStandardsIgnoreEnd
-
