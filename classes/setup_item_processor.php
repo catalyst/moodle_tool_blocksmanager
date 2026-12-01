@@ -18,7 +18,7 @@ namespace tool_blocksmanager;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot.'/course/lib.php');
+require_once($CFG->dirroot . '/course/lib.php');
 
 /**
  * A class to apply set up item.
@@ -28,7 +28,6 @@ require_once($CFG->dirroot.'/course/lib.php');
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class setup_item_processor {
-
     /**
      * Logger instance.
      * @var \tool_blocksmanager\logger_interface
@@ -70,7 +69,6 @@ class setup_item_processor {
             $coursecat = \core_course_category::get($catid, IGNORE_MISSING);
             if (!empty($coursecat) && $coursecat->has_courses()) {
                 foreach ($coursecat->get_courses() as $course) {
-
                     // This is a workaround https://tracker.moodle.org/browse/MDL-77397.
                     // We need to reset to stdClass to make core happy.
                     $record = new \stdClass();
@@ -85,7 +83,6 @@ class setup_item_processor {
         }
 
         foreach ($courses as $course) {
-
             $pagetypesegments = explode('-', $item->get_pagetypepattern());
 
             // Check if block is to be added to a course module.
@@ -112,7 +109,6 @@ class setup_item_processor {
 
         // Check if pagetypepattern contains a valid module.
         if (array_key_exists($currentmoduletype, $moduletypes)) {
-
             $moduleinstances = get_coursemodules_in_course($currentmoduletype, $course->id);
 
             if (empty($moduleinstances)) {
@@ -123,7 +119,6 @@ class setup_item_processor {
             }
 
             foreach ($moduleinstances as $moduleid => $module) {
-
                 $context = \context_module::instance($moduleid);
 
                 // Create page.
@@ -133,9 +128,10 @@ class setup_item_processor {
                 $page->set_pagetype($item->get_pagetypepattern());
 
                 if (!$page->blocks instanceof block_manager) {
-                    // TODO: disable whole plugin if block manager is not overridden.
+                    // Disable whole plugin if block manager is not overridden.
                     throw new \coding_exception(
-                      'Terminate processing. Block manager class is not configured in config.php');
+                        'Terminate processing. Block manager class is not configured in config.php'
+                    );
                 }
 
                 try {
@@ -156,8 +152,8 @@ class setup_item_processor {
                         $this->change_block($page, $item, $currentmoduletype, $moduleid);
                     }
                 } catch (\Exception $exception) {
-                    $this->logger->log_message('Error processing block '. $item->get_blockname() . ' for module '
-                          . $currentmoduletype . ' ' . $moduleid . ' Error: '. $exception->getMessage());
+                    $this->logger->log_message('Error processing block ' . $item->get_blockname() . ' for module '
+                          . $currentmoduletype . ' ' . $moduleid . ' Error: ' . $exception->getMessage());
                     continue;
                 }
             }
@@ -182,11 +178,10 @@ class setup_item_processor {
         $page->set_pagetype('course-view-' . $course->format);
 
         if (!$page->blocks instanceof block_manager) {
-            // TODO: disable whole plugin if block manager is not overridden.
+            // Disable whole plugin if block manager is not overridden.
             throw new \coding_exception('Terminate processing. Block manager class is not configured in config.php');
         }
         try {
-
             $blockexist = $this->is_block_exist($page, $item);
 
             if (!$blockexist) {
@@ -204,8 +199,8 @@ class setup_item_processor {
                 $this->change_block($page, $item, 'course', $course->id);
             }
         } catch (\Exception $exception) {
-            $this->logger->log_message('Error processing block '. $item->get_blockname() . ' for ' . $course->id
-                . ' Error: '. $exception->getMessage());
+            $this->logger->log_message('Error processing block ' . $item->get_blockname() . ' for ' . $course->id
+                . ' Error: ' . $exception->getMessage());
             return;
         }
     }
@@ -273,7 +268,7 @@ class setup_item_processor {
     protected function change_block(\moodle_page $page, setup_item $item, string $pagetype, int $typeid): void {
 
         if (!$page->blocks instanceof block_manager) {
-            // TODO: disable whole plugin if block manager is not overridden.
+            // Disable whole plugin if block manager is not overridden.
             throw new \coding_exception('Terminate processing. Block manager class is not configured in config.php');
         }
 
@@ -300,7 +295,6 @@ class setup_item_processor {
 
                 $this->logger->log_message('Added another instance of ' . $item->get_blockname()
                     . ' to ' . $pagetype . ' ' . $typeid);
-
             } else {
                 $this->logger->log_message('Skipped adding another instance of ' . $item->get_blockname()
                     . ' The block is not addable for ' . $pagetype . ' ' . $typeid);
@@ -342,5 +336,4 @@ class setup_item_processor {
         // Set visibility.
         blocks_set_visibility($block, $page, $item->get_visible());
     }
-
 }

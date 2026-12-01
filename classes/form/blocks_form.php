@@ -27,7 +27,6 @@ use tool_blocksmanager\helper;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class blocks_form extends \core\form\persistent {
-
     /** @var string Persistent class name. */
     protected static $persistentclass = 'tool_blocksmanager\\block';
 
@@ -47,7 +46,8 @@ class blocks_form extends \core\form\persistent {
 
         $mform->addElement('select', 'block', get_string('field_block', 'tool_blocksmanager'), helper::get_installed_blocks());
 
-        $mform->addElement('select',
+        $mform->addElement(
+            'select',
             'categories',
             get_string('field_categories', 'tool_blocksmanager'),
             \core_course_category::make_categories_list(),
@@ -104,7 +104,7 @@ class blocks_form extends \core\form\persistent {
 
         $id = optional_param('id', null, PARAM_INT);
 
-        $newerrors = array();
+        $newerrors = [];
 
         if (empty($data->region)) {
             $newerrors['region'] = get_string('regionrequired', 'tool_blocksmanager');

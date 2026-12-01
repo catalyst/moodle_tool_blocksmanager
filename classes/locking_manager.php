@@ -37,7 +37,7 @@ class locking_manager {
 
     /**
      * Course category set on this page.
-     * @var
+     * @var \stdClass|null
      */
     protected $category;
 
@@ -225,5 +225,4 @@ class locking_manager {
     protected function can_do_any_action() {
         return has_capability('tool/blocksmanager:bypasslocking', \context_system::instance());
     }
-
 }

@@ -26,7 +26,6 @@ use tool_blocksmanager\table\region_list;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class region_controller extends base_controller {
-
     /**
      * {@inheritdoc}
      *

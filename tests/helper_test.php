@@ -23,12 +23,12 @@ namespace tool_blocksmanager;
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class helper_test extends \advanced_testcase {
-
+final class helper_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -38,7 +38,7 @@ class helper_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\helper::get_categories_and_children
      * @return void
      */
-    public function test_get_categories_and_children() {
+    public function test_get_categories_and_children(): void {
         $category1 = $this->getDataGenerator()->create_category();
         $category11 = $this->getDataGenerator()->create_category(['parent' => $category1->id]);
         $category111 = $this->getDataGenerator()->create_category(['parent' => $category11->id]);
@@ -76,7 +76,7 @@ class helper_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\helper::get_installed_blocks
      * @return void
      */
-    public function test_get_installed_blocks() {
+    public function test_get_installed_blocks(): void {
         global $PAGE;
 
         $expected = [];
@@ -86,5 +86,4 @@ class helper_test extends \advanced_testcase {
 
         $this->assertSame($expected, helper::get_installed_blocks());
     }
-
 }

@@ -25,7 +25,6 @@ namespace tool_blocksmanager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class helper {
-
     /**
      * Helper function to return a list of categories including all children for all provided categories.
      *
@@ -69,5 +68,4 @@ class helper {
 
         return  $blocks;
     }
-
 }

@@ -28,12 +28,12 @@ require_once('dummy_logger.php');
  * @copyright   2019 Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class setup_item_processor_test extends \advanced_testcase {
-
+final class setup_item_processor_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
     public function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
         $this->setAdminUser();
     }
@@ -45,7 +45,7 @@ class setup_item_processor_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item_processor
      * @return void
      */
-    public function test_thrown_exception_if_blockmanagerclass_is_not_overridden() {
+    public function test_thrown_exception_if_blockmanagerclass_is_not_overridden(): void {
         set_config('blockmanagerclass', '');
 
         $category1 = $this->getDataGenerator()->create_category();
@@ -55,7 +55,7 @@ class setup_item_processor_test extends \advanced_testcase {
         $this->expectExceptionMessage('Coding error detected, it must be fixed by a programmer: ' .
             'Terminate processing. Block manager class is not configured in config.php');
 
-        $data = 'side-pre||' . $category1->id .'||search_forums||-10||1||1||Config data||0||Secondary region||-10||0||*';
+        $data = 'side-pre||' . $category1->id . '||search_forums||-10||1||1||Config data||0||Secondary region||-10||0||*';
         $item = new setup_item($data);
         $processor = new setup_item_processor(new dummy_logger());
         $processor->process($item);
@@ -68,7 +68,7 @@ class setup_item_processor_test extends \advanced_testcase {
      * @covers \tool_blocksmanager\setup_item_processor
      * @return void
      */
-    public function test_process() {
+    public function test_process(): void {
         global $DB;
 
         set_config('blockmanagerclass', '\\tool_blocksmanager\\block_manager');
@@ -87,7 +87,7 @@ class setup_item_processor_test extends \advanced_testcase {
         $configdata = base64_encode(serialize('Config data'));
 
         // Add search_forums block to category 1. So it should be added to course 1 and course 2.
-        $data = 'side-pre||' . $category1->id .'||search_forums||-10||1||0||' . $configdata . '||0||0||0||*';
+        $data = 'side-pre||' . $category1->id . '||search_forums||-10||1||0||' . $configdata . '||0||0||0||*';
         $item = new setup_item($data);
         $logger = new dummy_logger();
         $processor = new setup_item_processor($logger);
@@ -115,7 +115,7 @@ class setup_item_processor_test extends \advanced_testcase {
         }
 
         // Now let's reposition just added blocks.
-        $data = 'side-pre||' . $category1->id .'||search_forums||-10||1||1||||0||0||side-pre||10||0||*';
+        $data = 'side-pre||' . $category1->id . '||search_forums||-10||1||1||||0||0||side-pre||10||0||*';
         $item = new setup_item($data);
         $logger = new dummy_logger();
         $processor = new setup_item_processor($logger);
@@ -178,7 +178,7 @@ class setup_item_processor_test extends \advanced_testcase {
             $logger = new dummy_logger();
 
             $moduleinstance = $this->getDataGenerator()->create_module($module, ['course' => $course3]);
-            $data = 'side-post||' . $category2->id . '||blog_menu||-10||1||0||||0||0||0||mod-'. $module . '-view';
+            $data = 'side-post||' . $category2->id . '||blog_menu||-10||1||0||||0||0||0||mod-' . $module . '-view';
             $item = new setup_item($data);
             $processor = new setup_item_processor($logger);
             $processor->process($item);
@@ -207,7 +207,7 @@ class setup_item_processor_test extends \advanced_testcase {
         foreach ($modules as $module) {
             $logger = new dummy_logger();
             $moduleinstance = $this->getDataGenerator()->create_module($module, ['course' => $course4]);
-            $data = 'side-post||' . $category3->id . '||blog_menu||-10||1||0||||0||0||0||mod-'. $module . '-view';
+            $data = 'side-post||' . $category3->id . '||blog_menu||-10||1||0||||0||0||0||mod-' . $module . '-view';
             $item = new setup_item($data);
             $processor = new setup_item_processor($logger);
             $processor->process($item);

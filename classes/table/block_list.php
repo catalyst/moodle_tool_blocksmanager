@@ -29,7 +29,7 @@ use tool_blocksmanager\blocks_controller;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->libdir.'/tablelib.php');
+require_once($CFG->libdir . '/tablelib.php');
 
 /**
  * Block list instance class.
@@ -39,7 +39,6 @@ require_once($CFG->libdir.'/tablelib.php');
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_list extends region_list {
-
     /**
      * Return a list of all columns;
      * @return array
@@ -53,7 +52,7 @@ class block_list extends region_list {
             'remove',
             'hide',
             'move',
-            'actions'
+            'actions',
         ];
     }
 
@@ -81,5 +80,4 @@ class block_list extends region_list {
     public function print_nothing_to_display() {
         echo \html_writer::div(get_string('no_blocks', 'tool_blocksmanager'));
     }
-
 }

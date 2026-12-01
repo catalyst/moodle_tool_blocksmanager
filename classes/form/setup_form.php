@@ -29,7 +29,6 @@ use tool_blocksmanager\setup_item;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class setup_form extends \moodleform {
-
     /**
      * {@inheritdoc}
      */
@@ -58,8 +57,13 @@ class setup_form extends \moodleform {
             get_string('field_block', 'tool_blocksmanager'),
             helper::get_installed_blocks()
         );
-        $this->_form->addElement('select', 'categories', get_string('field_categories', 'tool_blocksmanager'),
-            \core_course_category::make_categories_list(), ['multiple' => true]);
+        $this->_form->addElement(
+            'select',
+            'categories',
+            get_string('field_categories', 'tool_blocksmanager'),
+            \core_course_category::make_categories_list(),
+            ['multiple' => true]
+        );
 
         $this->_form->addElement('select', 'weight', get_string('weight', 'block'), $weightoptions);
         $this->_form->disabledIf('weight', 'update', 'eq', 1);
@@ -68,23 +72,38 @@ class setup_form extends \moodleform {
         $this->_form->setType('configdata', PARAM_TEXT);
         $this->_form->disabledIf('configdata', 'reposition', 'eq', 1);
 
-        $this->_form->addElement('select', 'visible', get_string('field_visible', 'tool_blocksmanager'),
+        $this->_form->addElement(
+            'select',
+            'visible',
+            get_string('field_visible', 'tool_blocksmanager'),
             [1 => get_string('yes'), 0 => get_string('no')]
         );
         $this->_form->disabledIf('visible', 'reposition', 'eq', 1);
 
-        $this->_form->addElement('select', 'add', get_string('field_add', 'tool_blocksmanager'),
-            [0 => get_string('no'), 1 => get_string('yes')]);
+        $this->_form->addElement(
+            'select',
+            'add',
+            get_string('field_add', 'tool_blocksmanager'),
+            [0 => get_string('no'), 1 => get_string('yes')]
+        );
         $this->_form->disabledIf('add', 'reposition', 'eq', 1);
         $this->_form->disabledIf('add', 'update', 'eq', 1);
 
-        $this->_form->addElement('select', 'update', get_string('field_update', 'tool_blocksmanager'),
-            [0 => get_string('no'), 1 => get_string('yes')]);
+        $this->_form->addElement(
+            'select',
+            'update',
+            get_string('field_update', 'tool_blocksmanager'),
+            [0 => get_string('no'), 1 => get_string('yes')]
+        );
         $this->_form->disabledIf('update', 'add', 'eq', 1);
         $this->_form->disabledIf('update', 'reposition', 'eq', 1);
 
-        $this->_form->addElement('select', 'reposition',  get_string('field_reposition', 'tool_blocksmanager'),
-            [0 => get_string('no'), 1 => get_string('yes')]);
+        $this->_form->addElement(
+            'select',
+            'reposition',
+            get_string('field_reposition', 'tool_blocksmanager'),
+            [0 => get_string('no'), 1 => get_string('yes')]
+        );
         $this->_form->disabledIf('reposition', 'add', 'eq', 1);
         $this->_form->disabledIf('reposition', 'update', 'eq', 1);
 
