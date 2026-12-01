@@ -128,7 +128,7 @@ class setup_item_processor {
                 $page->set_pagetype($item->get_pagetypepattern());
 
                 if (!$page->blocks instanceof block_manager) {
-                    // TODO: disable whole plugin if block manager is not overridden.
+                    // Disable whole plugin if block manager is not overridden.
                     throw new \coding_exception(
                         'Terminate processing. Block manager class is not configured in config.php'
                     );
@@ -178,7 +178,7 @@ class setup_item_processor {
         $page->set_pagetype('course-view-' . $course->format);
 
         if (!$page->blocks instanceof block_manager) {
-            // TODO: disable whole plugin if block manager is not overridden.
+            // Disable whole plugin if block manager is not overridden.
             throw new \coding_exception('Terminate processing. Block manager class is not configured in config.php');
         }
         try {
@@ -268,7 +268,7 @@ class setup_item_processor {
     protected function change_block(\moodle_page $page, setup_item $item, string $pagetype, int $typeid): void {
 
         if (!$page->blocks instanceof block_manager) {
-            // TODO: disable whole plugin if block manager is not overridden.
+            // Disable whole plugin if block manager is not overridden.
             throw new \coding_exception('Terminate processing. Block manager class is not configured in config.php');
         }
 

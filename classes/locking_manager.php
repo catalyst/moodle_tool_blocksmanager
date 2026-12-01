@@ -37,7 +37,7 @@ class locking_manager {
 
     /**
      * Course category set on this page.
-     * @var
+     * @var \stdClass|null
      */
     protected $category;
 

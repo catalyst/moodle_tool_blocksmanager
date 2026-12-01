@@ -86,7 +86,6 @@ $string['pluginname'] = 'Blocks Manager';
 $string['privacy:metadata'] = 'The Blocks Manager plugin does not store any personal data.';
 $string['queued'] = 'Set up task has been queued successfully';
 $string['regionrequired'] = 'Region is required';
-$string['field_visible'] = 'Visible?';
 $string['setofblocks'] = 'Set of blocks';
 $string['setupheading'] = 'Add specific set of blocks';
 $string['setuptitle'] = 'Set up blocks';

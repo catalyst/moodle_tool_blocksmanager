@@ -85,7 +85,7 @@ class setup_item {
 
     /**
      * Block config data.
-     * @var
+     * @var string
      */
     protected $configdata = '';
 
